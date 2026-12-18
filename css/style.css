@@ -1397,3 +1397,44 @@ img {
     flex-direction: column;
   }
 }
+/* Menu thả xuống (Dropdown) */
+.nav-list li.has-dropdown {
+  position: relative;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #ffffff;
+  min-width: 180px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border-radius: 6px;
+  padding: 8px 0;
+  list-style: none;
+  z-index: 1000;
+}
+
+.dropdown-menu li {
+  margin: 0;
+  width: 100%;
+}
+
+.dropdown-menu li a {
+  display: block;
+  padding: 10px 18px;
+  color: #333;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+.dropdown-menu li a:hover {
+  background: #f5f1ea;
+  color: #000;
+}
+
+/* Hiện menu khi di chuột vào mục Đồ ngủ */
+.nav-list li.has-dropdown:hover .dropdown-menu {
+  display: block;
+}
