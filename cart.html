@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giỏ hàng | Danang Store</title>
+  <meta name="description" content="Giỏ hàng của bạn tại Danang Store. Kiểm tra sản phẩm và tiến hành thanh toán.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="cart">
+  <header class="header">
+    <div class="container">
+      <div class="header-top">
+        <button class="mobile-toggle" aria-label="Menu">☰</button>
+        <a href="index.html" class="logo">DANANG <span>STORE</span></a>
+        <form class="search-box">
+          <input type="text" placeholder="Tìm kiếm sản phẩm...">
+          <button type="submit"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></button>
+        </form>
+        <div class="header-actions">
+          <a href="admin/index.html"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>
+          <a href="cart.html"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg><span class="cart-count" style="display:none">0</span></a>
+        </div>
+      </div>
+    </div>
+    <nav class="nav">
+      <div class="container">
+        <ul class="nav-list">
+          <li><a href="index.html">Trang chủ</a></li>
+          <li><a href="shop.html">Cửa hàng</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="about.html">Về chúng tôi</a></li>
+          <li><a href="contact.html">Liên hệ</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <div class="page-header">
+    <div class="container">
+      <h1>Giỏ hàng</h1>
+      <div class="breadcrumb"><a href="index.html">Trang chủ</a> / Giỏ hàng</div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="cart-layout">
+      <div class="cart-items" id="cart-items"></div>
+      
+      <div class="cart-summary" id="cart-summary">
+        <h3>Tóm tắt đơn hàng</h3>
+        <div class="summary-row">
+          <span>Tạm tính</span>
+          <span id="summary-subtotal">0₫</span>
+        </div>
+        <div class="summary-row">
+          <span>Phí vận chuyển</span>
+          <span id="summary-shipping">30.000₫</span>
+        </div>
+        <div class="summary-row">
+          <span>Giảm giá</span>
+          <span id="summary-discount">0₫</span>
+        </div>
+        <div class="coupon-form">
+          <input type="text" id="coupon-code" placeholder="Mã giảm giá">
+          <button class="btn btn-sm btn-outline" id="apply-coupon">Áp dụng</button>
+        </div>
+        <p id="coupon-message" style="font-size:0.85rem;margin-bottom:12px"></p>
+        <div class="summary-row total">
+          <span>Tổng cộng</span>
+          <span id="summary-total">0₫</span>
+        </div>
+        <button class="btn btn-primary" id="checkout-btn" style="width:100%;margin-top:20px">Tiến hành thanh toán</button>
+        <p style="font-size:0.8rem;color:var(--gray);margin-top:16px;text-align:center">
+          Miễn phí ship đơn từ 699.000₫ · Mã: DANANG10, GIAM50K
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border:none;padding:24px 0">
+        <span>&copy; 2025 Danang Store</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="popup-overlay" id="popup-overlay"><div class="popup" id="popup-content"></div></div>
+  <script src="js/products.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

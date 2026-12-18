@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cửa hàng | Danang Store</title>
+  <meta name="description" content="Khám phá bộ sưu tập thời trang nữ tại Danang Store. Áo, quần, váy đầm, áo khoác và phụ kiện phong cách Hàn Quốc tối giản.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="shop">
+  <header class="header">
+    <div class="container">
+      <div class="header-top">
+        <button class="mobile-toggle" aria-label="Menu">☰</button>
+        <a href="index.html" class="logo">DANANG <span>STORE</span></a>
+        <form class="search-box">
+          <input type="text" placeholder="Tìm kiếm sản phẩm...">
+          <button type="submit" aria-label="Tìm kiếm">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          </button>
+        </form>
+        <div class="header-actions">
+          <a href="admin/index.html" title="Quản trị">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </a>
+          <a href="cart.html" title="Giỏ hàng">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+            <span class="cart-count" style="display:none">0</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <nav class="nav">
+      <div class="container">
+        <ul class="nav-list">
+          <li><a href="index.html">Trang chủ</a></li>
+          <li><a href="shop.html" class="active">Cửa hàng</a></li>
+          <li><a href="shop.html?category=ao-nu">Áo nữ</a></li>
+          <li><a href="shop.html?category=quan-nu">Quần nữ</a></li>
+          <li><a href="shop.html?category=vay-dam">Váy & Đầm</a></li>
+          <li><a href="shop.html?category=ao-khoac">Áo khoác</a></li>
+          <li><a href="shop.html?category=phu-kien">Phụ kiện</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="about.html">Về chúng tôi</a></li>
+          <li><a href="contact.html">Liên hệ</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <div class="page-header">
+    <div class="container">
+      <h1>Cửa hàng</h1>
+      <div class="breadcrumb"><a href="index.html">Trang chủ</a> / Cửa hàng</div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="shop-layout">
+      <!-- Filters -->
+      <aside class="filters">
+        <div class="filter-group">
+          <h3>Danh mục</h3>
+          <label class="filter-option"><input type="radio" name="cat" onclick="location.href='shop.html'" checked> Tất cả</label>
+          <label class="filter-option"><input type="radio" name="cat" onclick="location.href='shop.html?category=ao-nu'"> Áo nữ</label>
+          <label class="filter-option"><input type="radio" name="cat" onclick="location.href='shop.html?category=quan-nu'"> Quần nữ</label>
+          <label class="filter-option"><input type="radio" name="cat" onclick="location.href='shop.html?category=vay-dam'"> Váy & Đầm</label>
+          <label class="filter-option"><input type="radio" name="cat" onclick="location.href='shop.html?category=ao-khoac'"> Áo khoác</label>
+          <label class="filter-option"><input type="radio" name="cat" onclick="location.href='shop.html?category=phu-kien'"> Phụ kiện</label>
+        </div>
+        <div class="filter-group">
+          <h3>Khoảng giá</h3>
+          <label class="filter-option"><input type="checkbox" name="price" value="0-300"> Dưới 300.000₫</label>
+          <label class="filter-option"><input type="checkbox" name="price" value="300-500"> 300.000₫ – 500.000₫</label>
+          <label class="filter-option"><input type="checkbox" name="price" value="500+"> Trên 500.000₫</label>
+        </div>
+        <div class="filter-group">
+          <h3>Màu sắc</h3>
+          <div class="color-options">
+            <div class="color-swatch" style="background:#FFFFFF;border:1px solid #ddd" data-color="Trắng" title="Trắng"></div>
+            <div class="color-swatch" style="background:#E8DFD0" data-color="Be" title="Be"></div>
+            <div class="color-swatch" style="background:#1A1A1A" data-color="Đen" title="Đen"></div>
+            <div class="color-swatch" style="background:#C4A77D" data-color="Nâu nhạt" title="Nâu nhạt"></div>
+            <div class="color-swatch" style="background:#A8C5D4" data-color="Xanh nhạt" title="Xanh nhạt"></div>
+          </div>
+        </div>
+        <div class="filter-group">
+          <h3>Kích cỡ</h3>
+          <label class="filter-option"><input type="checkbox" name="size" value="S"> S</label>
+          <label class="filter-option"><input type="checkbox" name="size" value="M"> M</label>
+          <label class="filter-option"><input type="checkbox" name="size" value="L"> L</label>
+          <label class="filter-option"><input type="checkbox" name="size" value="XL"> XL</label>
+        </div>
+      </aside>
+
+      <!-- Products -->
+      <div>
+        <div class="shop-toolbar">
+          <span><strong id="product-count">0</strong> sản phẩm</span>
+          <select id="sort-select">
+            <option value="default">Sắp xếp mặc định</option>
+            <option value="price-asc">Giá tăng dần</option>
+            <option value="price-desc">Giá giảm dần</option>
+            <option value="newest">Mới nhất</option>
+            <option value="bestseller">Bán chạy nhất</option>
+          </select>
+        </div>
+        <div id="shop-products"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo" style="color:#fff">DANANG <span style="color:var(--light-brown)">STORE</span></a>
+          <p>Thời trang nữ phong cách Hàn Quốc tối giản.</p>
+          <div class="social-links">
+            <a href="#" title="Facebook">f</a>
+            <a href="#" title="Instagram">ig</a>
+            <a href="#" title="TikTok">tt</a>
+          </div>
+        </div>
+        <div>
+          <h4>Cửa hàng</h4>
+          <ul>
+            <li><a href="shop.html?category=ao-nu">Áo nữ</a></li>
+            <li><a href="shop.html?category=quan-nu">Quần nữ</a></li>
+            <li><a href="shop.html?category=vay-dam">Váy & Đầm</a></li>
+            <li><a href="shop.html?category=phu-kien">Phụ kiện</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Hỗ trợ</h4>
+          <ul>
+            <li><a href="about.html">Về chúng tôi</a></li>
+            <li><a href="contact.html">Liên hệ</a></li>
+            <li><a href="#">Đổi trả</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Liên hệ</h4>
+          <ul>
+            <li>hello@danangstore.vn</li>
+            <li>0901 234 567</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2025 Danang Store</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="popup-overlay" id="popup-overlay"><div class="popup" id="popup-content"></div></div>
+  <script src="js/products.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

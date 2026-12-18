@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liên hệ | Danang Store</title>
+  <meta name="description" content="Liên hệ Danang Store - hotline, email, địa chỉ và form gửi tin nhắn.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="header-top">
+        <button class="mobile-toggle">☰</button>
+        <a href="index.html" class="logo">DANANG <span>STORE</span></a>
+        <form class="search-box"><input type="text" placeholder="Tìm kiếm..."><button type="submit"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></button></form>
+        <div class="header-actions">
+          <a href="admin/index.html"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>
+          <a href="cart.html"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg><span class="cart-count" style="display:none">0</span></a>
+        </div>
+      </div>
+    </div>
+    <nav class="nav"><div class="container"><ul class="nav-list">
+      <li><a href="index.html">Trang chủ</a></li>
+      <li><a href="shop.html">Cửa hàng</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="about.html">Về chúng tôi</a></li>
+      <li><a href="contact.html" class="active">Liên hệ</a></li>
+    </ul></div></nav>
+  </header>
+
+  <div class="page-header">
+    <div class="container">
+      <h1>Liên hệ</h1>
+      <div class="breadcrumb"><a href="index.html">Trang chủ</a> / Liên hệ</div>
+    </div>
+  </div>
+
+  <div class="container content-page">
+    <div class="contact-layout">
+      <div>
+        <h2 style="margin-bottom:24px;font-size:1.5rem">Gửi tin nhắn cho chúng tôi</h2>
+        <form class="contact-form" onsubmit="event.preventDefault(); showToast('Cảm ơn bạn! Chúng tôi sẽ phản hồi sớm.'); this.reset();">
+          <label>Họ và tên</label>
+          <input type="text" required placeholder="Nguyễn Văn A">
+          <label>Email</label>
+          <input type="email" required placeholder="email@example.com">
+          <label>Số điện thoại</label>
+          <input type="tel" placeholder="0901 234 567">
+          <label>Nội dung</label>
+          <textarea rows="5" required placeholder="Bạn cần hỗ trợ gì?"></textarea>
+          <button type="submit" class="btn btn-primary">Gửi tin nhắn</button>
+        </form>
+      </div>
+      <div class="contact-info">
+        <h3>Thông tin liên hệ</h3>
+        <p><strong>Email:</strong> hello@danangstore.vn</p>
+        <p><strong>Hotline:</strong> 0901 234 567</p>
+        <p><strong>Địa chỉ:</strong> Đà Nẵng, Việt Nam</p>
+        <p><strong>Giờ làm việc:</strong> 8:00 – 21:00 hàng ngày</p>
+        <div style="margin-top:32px">
+          <h3>Mạng xã hội</h3>
+          <div class="social-links" style="margin-top:12px">
+            <a href="#" style="border-color:var(--beige);color:var(--black)">f</a>
+            <a href="#" style="border-color:var(--beige);color:var(--black)">ig</a>
+            <a href="#" style="border-color:var(--beige);color:var(--black)">tt</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border:none;padding:24px 0">
+        <span>&copy; 2025 Danang Store</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/products.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

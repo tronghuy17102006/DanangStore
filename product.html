@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi tiết sản phẩm | Danang Store</title>
+  <meta name="description" content="Xem chi tiết sản phẩm thời trang nữ tại Danang Store. Chất lượng cao, phong cách Hàn Quốc tối giản.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="product">
+  <header class="header">
+    <div class="container">
+      <div class="header-top">
+        <button class="mobile-toggle" aria-label="Menu">☰</button>
+        <a href="index.html" class="logo">DANANG <span>STORE</span></a>
+        <form class="search-box">
+          <input type="text" placeholder="Tìm kiếm sản phẩm...">
+          <button type="submit"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></button>
+        </form>
+        <div class="header-actions">
+          <a href="admin/index.html"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>
+          <a href="cart.html"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg><span class="cart-count" style="display:none">0</span></a>
+        </div>
+      </div>
+    </div>
+    <nav class="nav">
+      <div class="container">
+        <ul class="nav-list">
+          <li><a href="index.html">Trang chủ</a></li>
+          <li><a href="shop.html">Cửa hàng</a></li>
+          <li><a href="shop.html?category=ao-nu">Áo nữ</a></li>
+          <li><a href="shop.html?category=quan-nu">Quần nữ</a></li>
+          <li><a href="shop.html?category=vay-dam">Váy & Đầm</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="about.html">Về chúng tôi</a></li>
+          <li><a href="contact.html">Liên hệ</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <div class="container">
+    <div class="product-detail">
+      <div class="product-gallery">
+        <div class="gallery-thumbs" id="gallery-thumbs"></div>
+        <div class="gallery-main">
+          <img id="main-image" src="" alt="Sản phẩm">
+        </div>
+      </div>
+      <div class="product-detail-info">
+        <h1 id="product-name">Tên sản phẩm</h1>
+        <p class="product-sku" id="product-sku">Mã SP: </p>
+        <div class="product-detail-price" id="product-price"></div>
+        
+        <div class="variant-group">
+          <label>Màu sắc</label>
+          <div class="color-options" id="color-options"></div>
+        </div>
+        
+        <div class="variant-group">
+          <label>Kích cỡ</label>
+          <div class="size-options" id="size-options"></div>
+          <p class="size-guide" onclick="alert('Bảng size: S (40-45kg), M (45-52kg), L (52-58kg), XL (58-65kg). Đo vòng ngực, eo, mông để chọn chính xác.')">Hướng dẫn chọn size</p>
+        </div>
+        
+        <div class="quantity-selector">
+          <button onclick="changeQty(-1)">−</button>
+          <input type="text" id="quantity" value="1" readonly>
+          <button onclick="changeQty(1)">+</button>
+        </div>
+        
+        <div class="product-actions-detail">
+          <button class="btn btn-primary" id="add-to-cart">Thêm vào giỏ hàng</button>
+          <button class="btn btn-outline" id="buy-now">Mua ngay</button>
+        </div>
+        
+        <div class="product-meta">
+          <p><strong>Chất liệu:</strong> <span id="product-material"></span></p>
+          <p><strong>Bảo quản:</strong> <span id="product-care"></span></p>
+          <p><strong>Giao hàng:</strong> 2-4 ngày (nội thành), 3-7 ngày (toàn quốc)</p>
+          <p><strong>Đổi trả:</strong> Trong 7 ngày nếu còn tem mác, chưa qua sử dụng</p>
+        </div>
+        
+        <div style="margin-top:32px">
+          <h3 style="font-size:1.1rem;margin-bottom:12px">Mô tả sản phẩm</h3>
+          <p id="product-desc" style="color:var(--dark-gray);line-height:1.8"></p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Related -->
+    <section class="section">
+      <div class="section-header">
+        <h2>Sản phẩm liên quan</h2>
+      </div>
+      <div class="product-grid" id="related-products"></div>
+    </section>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border:none;padding:24px 0">
+        <span>&copy; 2025 Danang Store</span>
+        <span>hello@danangstore.vn · 0901 234 567</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="popup-overlay" id="popup-overlay"><div class="popup" id="popup-content"></div></div>
+  <script src="js/products.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
