@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
+  <script>
+  const currentUser = JSON.parse(localStorage.getItem('current_user') || 'null');
+  if (!currentUser || currentUser.role !== 'admin') {
+    alert('Bạn cần đăng nhập bằng tài khoản Quản trị viên (Admin) để vào trang này!');
+    window.location.href = '../login.html';
+  }
+</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Quản trị sản phẩm | Danang Store</title>
