@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản trị sản phẩm | Danang Store</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .admin-layout { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+    .admin-sidebar { background: var(--black); color: #fff; padding: 32px 20px; }
+    .admin-sidebar h2 { font-size: 1.2rem; margin-bottom: 32px; }
+    .admin-sidebar a { display: block; color: rgba(255,255,255,0.7); padding: 12px 16px; border-radius: 6px; margin-bottom: 4px; font-size: 0.9rem; }
+    .admin-sidebar a:hover, .admin-sidebar a.active { background: rgba(255,255,255,0.1); color: #fff; }
+    .admin-main { padding: 32px; background: var(--cream); }
+    .admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; }
+    .admin-table { width: 100%; background: #fff; border-radius: 8px; overflow: hidden; border-collapse: collapse; }
+    .admin-table th, .admin-table td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--beige); font-size: 0.9rem; }
+    .admin-table th { background: var(--beige); font-weight: 600; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.05em; }
+    .admin-table img { width: 50px; height: 60px; object-fit: cover; border-radius: 4px; }
+    .admin-table .actions { display: flex; gap: 8px; }
+    .admin-table .actions button { padding: 6px 12px; border: none; border-radius: 4px; cursor: pointer; font-size: 0.8rem; }
+    .btn-edit { background: var(--beige); }
+    .btn-delete { background: #fdd; color: #c44; }
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1000; display: none; align-items: center; justify-content: center; padding: 24px; }
+    .modal-overlay.show { display: flex; }
+    .modal { background: #fff; border-radius: 12px; max-width: 640px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 32px; }
+    .modal h2 { margin-bottom: 24px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 500; margin-bottom: 6px; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px 14px; border: 1px solid var(--beige); border-radius: 6px; font-size: 0.9rem; outline: none; font-family: inherit; }
+    .form-group textarea { min-height: 80px; resize: vertical; }
+    .form-actions { display: flex; gap: 12px; justify-content: flex-end; margin-top: 24px; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 32px; }
+    .stat-card { background: #fff; padding: 24px; border-radius: 8px; text-align: center; }
+    .stat-card .num { font-size: 1.75rem; font-weight: 600; }
+    .stat-card .label { font-size: 0.85rem; color: var(--gray); margin-top: 4px; }
+    @media (max-width: 768px) {
+      .admin-layout { grid-template-columns: 1fr; }
+      .admin-sidebar { display: none; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <h2>DANANG ADMIN</h2>
+      <a href="index.html" class="active">Sản phẩm</a>
+      <a href="../index.html">← Về cửa hàng</a>
+    </aside>
+    
+    <main class="admin-main">
+      <div class="admin-header">
+        <h1 style="font-size:1.5rem">Quản lý sản phẩm</h1>
+        <button class="btn btn-primary" onclick="openModal()">+ Thêm sản phẩm</button>
+      </div>
+      
+      <div class="stats" id="stats"></div>
+      
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Ảnh</th>
+            <th>Tên sản phẩm</th>
+            <th>SKU</th>
+            <th>Danh mục</th>
+            <th>Giá</th>
+            <th>Trạng thái</th>
+            <th>Thao tác</th>
+          </tr>
+        </thead>
+        <tbody id="product-table"></tbody>
+      </table>
+    </main>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modal">
+    <div class="modal">
+      <h2 id="modal-title">Thêm sản phẩm mới</h2>
+      <form id="product-form">
+        <input type="hidden" id="edit-id">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Tên sản phẩm *</label>
+            <input type="text" id="f-name" required>
+          </div>
+          <div class="form-group">
+            <label>Mã SKU *</label>
+            <input type="text" id="f-sku" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Danh mục *</label>
+            <select id="f-category" required>
+              <option value="ao-nu">Áo nữ</option>
+              <option value="quan-nu">Quần nữ</option>
+              <option value="vay-dam">Váy & Đầm</option>
+              <option value="ao-khoac">Áo khoác</option>
+              <option value="phu-kien">Phụ kiện</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Badge</label>
+            <select id="f-badge">
+              <option value="">Không</option>
+              <option value="sale">Giảm giá</option>
+              <option value="new">Mới</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Giá bán (VNĐ) *</label>
+            <input type="number" id="f-price" required min="0">
+          </div>
+          <div class="form-group">
+            <label>Giá gốc (VNĐ)</label>
+            <input type="number" id="f-compare" min="0">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Mô tả</label>
+          <textarea id="f-desc"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Chất liệu</label>
+            <input type="text" id="f-material">
+          </div>
+          <div class="form-group">
+            <label>URL hình ảnh (cách nhau bởi dấu phẩy)</label>
+            <input type="text" id="f-images" placeholder="https://...">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label><input type="checkbox" id="f-featured"> Sản phẩm nổi bật</label>
+          </div>
+          <div class="form-group">
+            <label><input type="checkbox" id="f-bestseller"> Bán chạy</label>
+          </div>
+          <div class="form-group">
+            <label><input type="checkbox" id="f-new"> Hàng mới về</label>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-outline" onclick="closeModal()">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu sản phẩm</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/products.js"></script>
+  <script>
+    const catNames = {
+      'ao-nu': 'Áo nữ',
+      'quan-nu': 'Quần nữ',
+      'vay-dam': 'Váy & Đầm',
+      'ao-khoac': 'Áo khoác',
+      'phu-kien': 'Phụ kiện'
+    };
+
+    function renderAdmin() {
+      const products = getProducts();
+      
+      // Stats
+      document.getElementById('stats').innerHTML = `
+        <div class="stat-card"><div class="num">${products.length}</div><div class="label">Tổng sản phẩm</div></div>
+        <div class="stat-card"><div class="num">${products.filter(p => p.badge === 'sale').length}</div><div class="label">Đang giảm giá</div></div>
+        <div class="stat-card"><div class="num">${products.filter(p => p.newArrival).length}</div><div class="label">Hàng mới</div></div>
+        <div class="stat-card"><div class="num">${products.filter(p => p.bestseller).length}</div><div class="label">Bán chạy</div></div>
+      `;
+      
+      // Table
+      document.getElementById('product-table').innerHTML = products.map(p => `
+        <tr>
+          <td><img src="${p.images[0]}" alt=""></td>
+          <td><strong>${p.name}</strong></td>
+          <td>${p.sku}</td>
+          <td>${catNames[p.category] || p.category}</td>
+          <td>${formatPrice(p.price)}</td>
+          <td>${p.badge === 'sale' ? 'Giảm giá' : p.badge === 'new' ? 'Mới' : 'Thường'}</td>
+          <td class="actions">
+            <button class="btn-edit" onclick="editProduct(${p.id})">Sửa</button>
+            <button class="btn-delete" onclick="deleteProduct(${p.id})">Xóa</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function openModal(id) {
+      document.getElementById('modal').classList.add('show');
+      document.getElementById('product-form').reset();
+      document.getElementById('edit-id').value = '';
+      document.getElementById('modal-title').textContent = 'Thêm sản phẩm mới';
+      
+      if (id) {
+        const p = getProductById(id);
+        if (!p) return;
+        document.getElementById('modal-title').textContent = 'Sửa sản phẩm';
+        document.getElementById('edit-id').value = p.id;
+        document.getElementById('f-name').value = p.name;
+        document.getElementById('f-sku').value = p.sku;
+        document.getElementById('f-category').value = p.category;
+        document.getElementById('f-badge').value = p.badge || '';
+        document.getElementById('f-price').value = p.price;
+        document.getElementById('f-compare').value = p.comparePrice || '';
+        document.getElementById('f-desc').value = p.description || '';
+        document.getElementById('f-material').value = p.material || '';
+        document.getElementById('f-images').value = p.images.join(', ');
+        document.getElementById('f-featured').checked = p.featured;
+        document.getElementById('f-bestseller').checked = p.bestseller;
+        document.getElementById('f-new').checked = p.newArrival;
+      }
+    }
+
+    function closeModal() {
+      document.getElementById('modal').classList.remove('show');
+    }
+
+    function editProduct(id) {
+      openModal(id);
+    }
+
+    function deleteProduct(id) {
+      if (!confirm('Bạn có chắc muốn xóa sản phẩm này?')) return;
+      let products = getProducts().filter(p => p.id !== id);
+      saveProducts(products);
+      renderAdmin();
+      showToast('Đã xóa sản phẩm');
+    }
+
+    document.getElementById('product-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      let products = getProducts();
+      const editId = document.getElementById('edit-id').value;
+      
+      const data = {
+        name: document.getElementById('f-name').value,
+        sku: document.getElementById('f-sku').value,
+        category: document.getElementById('f-category').value,
+        categoryName: catNames[document.getElementById('f-category').value],
+        price: parseInt(document.getElementById('f-price').value),
+        comparePrice: parseInt(document.getElementById('f-compare').value) || null,
+        description: document.getElementById('f-desc').value,
+        material: document.getElementById('f-material').value || 'Đang cập nhật',
+        care: 'Giặt máy nhẹ, không tẩy',
+        images: document.getElementById('f-images').value.split(',').map(s => s.trim()).filter(Boolean),
+        badge: document.getElementById('f-badge').value || null,
+        featured: document.getElementById('f-featured').checked,
+        bestseller: document.getElementById('f-bestseller').checked,
+        newArrival: document.getElementById('f-new').checked,
+        colors: [{ name: 'Mặc định', code: '#E8DFD0', stock: { S: 10, M: 10, L: 10, XL: 5 } }],
+        sizes: ['S', 'M', 'L', 'XL']
+      };
+      
+      if (!data.images.length) {
+        data.images = ['https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600&h=800&fit=crop'];
+      }
+      
+      if (editId) {
+        const idx = products.findIndex(p => p.id === parseInt(editId));
+        if (idx >= 0) {
+          products[idx] = { ...products[idx], ...data };
+        }
+      } else {
+        const newId = products.length ? Math.max(...products.map(p => p.id)) + 1 : 1;
+        products.push({ id: newId, ...data });
+      }
+      
+      saveProducts(products);
+      closeModal();
+      renderAdmin();
+      showToast(editId ? 'Đã cập nhật sản phẩm' : 'Đã thêm sản phẩm mới');
+    });
+
+    renderAdmin();
+  </script>
+</body>
+</html>
