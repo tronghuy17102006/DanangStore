@@ -1,4 +1,4 @@
-/* Danang Store - Minimalist Korean Fashion */
+/* touchwt.peace */
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
 
 :root {
@@ -223,8 +223,9 @@ img {
 .hero-slide {
   position: absolute;
   inset: 0;
-  background-size: cover;
+  background-size: 100% auto;
   background-position: center;
+  background-repeat: no-repeat;
   display: flex;
   align-items: center;
   opacity: 0;
@@ -236,9 +237,7 @@ img {
 }
 
 .hero-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to right, rgba(248,245,242,0.85) 0%, rgba(248,245,242,0.3) 60%);
+  display: none;
 }
 
 .hero-content {
